@@ -48,6 +48,56 @@ k线配置
 是否显示tooltip, 这个tooltio是数据在K线上显示tooltip是一个div， (h5才有,建议在PC端页面使用)
 ## DrawType 
 K线类型 0=实心K线柱子  1=收盘价线 2=美国线 3=空心K线柱子
+## FirstShowDate
+首屏显示的起始日期   格式 yyyymmdd 20180401
+# KLineTitle
+标题设置
+## IsShowName
+是否显示股票名称
+## IsShowSettingInfo
+是否显示周期/复权
+# Border
+边框间距设置
+## Left
+左间距
+## Right
+右间距
+## Bottom
+底部间距
+## Top
+顶部间距
+# Language
+UI语言　英文 'EN' 中文:'CN'
+# Frame 
+指标窗口设置
+## SplitCount
+窗口Y轴刻度个数
+## IsShowLeftText
+是否显示左边的刻度
+## IsShowRightText
+是否显示右边刻度
+## Height 
+窗口高度比值
+# Overlay
+叠加股票 数组, 支持叠加多个股票
+## Symbol
+叠加股票代码
+## DrawType 
+叠加股票K线图 类型 0=实心K线柱子  1=收盘价线 2=美国线 3=空心K线柱子
+# ExtendChart
+扩张图形 数组类型 目前支持 
+## Name
+扩展图形名称 
+'KLineTooltip' 内部tooltip, 通过画布画上去的
+'画图工具' 画图工具
+'筹码分布' { Name:'筹码分布', ShowType:1, IsShowX:true , ShowXCount:3, Width:250 }
+# OverlayIndex
+叠加指标 数组 可以叠加多个指标
+## Index
+指标名称/ID
+## Windows
+叠加到对应的窗口索引 0开始
+
 
 
 
