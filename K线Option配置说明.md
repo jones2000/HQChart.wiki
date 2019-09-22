@@ -26,6 +26,28 @@
 底部十字光标日期位子输出位置 0=隐藏 1=显示在框架外
  ## IsShowCorss 
 是否显示十字线
+# KLine
+k线配置
+## DragMode
+拖拽模式 0 禁止拖拽 1 数据拖拽 2 区间选择(h5才有）
+## Right
+复权 0 不复权 1 前复权 2 后复权
+## Period
+周期 0=日线 1=周线 2=月线 3=年线 4=1分钟 5=5分钟 6=15分钟 7=30分钟 8=60分钟 9=季线 10=分笔线
+## MaxReqeustDataCount
+日线请求的最大个数 (天)
+## MaxRequestMinuteDayCount
+1分钟K线请求最大天数
+## PageSize
+初始一屏显示多少个K线数据
+## Info
+信息地雷 数组类型,可以放多个, 目前支持 ["互动易","大宗交易",'龙虎榜',"调研","业绩预告","公告"]  
+## InfoPosition
+信息地雷显示位置 0=显示在K线上 1=显示底部  
+## IsShowTooltip
+是否显示tooltip, 这个tooltio是数据在K线上显示tooltip是一个div， (h5才有,建议在PC端页面使用)
+## DrawType 
+K线类型 0=实心K线柱子  1=收盘价线 2=美国线 3=空心K线柱子
 
 
 
