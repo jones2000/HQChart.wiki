@@ -35,7 +35,7 @@
   锁右边几根K线
 # Symbol
 股票代码
-# IsAutoUpdate:true,       
+# IsAutoUpdate,       
 是自动更新数据
 # AutoUpdateFrequency
 自动更新数据频率, 默认30s, 单位ms
