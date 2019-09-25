@@ -8,6 +8,29 @@
 是否显示修改指标参数菜单 (h5才有,建议在PC端页面使用）
  ## Change
 是否显示切换指标菜单 (h5才有,建议在PC端页面使用)
+ ## Lock
+指标上锁配置(可选)
+  ### IsLocked 
+  是否上锁
+  ### Callback
+  点击锁区域的触发回调函数
+  解锁例子：
+  `
+  function unlockIndex(data)
+  {
+     console.log('[unlockIndex]' , data);
+     var chart=data.HQChart;
+     chart.LockIndex({IndexName:data.Data.IndexName, IsLocked:false});
+ }
+ `
+  ### BG
+  锁区域的背景颜色
+  ### TextColor
+  锁区域文字颜色
+  ### Text
+  锁区域文字显示
+  ### Font
+  锁区域文字字体 支持iconfont
 # Symbol
 股票代码
 # IsAutoUpdate:true,       
