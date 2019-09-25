@@ -31,6 +31,8 @@
   锁区域文字显示
   ### Font
   锁区域文字字体 支持iconfont
+  ### Count
+  锁右边几根K线
 # Symbol
 股票代码
 # IsAutoUpdate:true,       
