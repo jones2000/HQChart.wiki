@@ -33,6 +33,16 @@
   锁区域文字字体 支持iconfont
   ### Count
   锁右边几根K线
+ ## API
+ 指标后台计算配置
+  ### Name 
+  指标ID/名字
+  ### Script
+  指标脚本(可选) , 如果是null,就根据指标名字查找系统指标
+  ### Args
+  指标参数（可选），如果是null, 就用默认参数
+  ### Url
+  后台指标计算api地址
 # Symbol
 股票代码
 # IsAutoUpdate,       
