@@ -311,6 +311,134 @@ UI语言　英文 'EN' 中文:'CN' 繁体:'TC'
 是否显示右边刻度
 #### Height 
 窗口高度比值
+#### SplitType
+Y轴刻度风格方式
+０＝自动分割（会自动调整最大最小），　１＝根据当前屏最大最小值平均分割
+#### EnableRemoveZero
+所有Y轴显示刻度如果小数位后面是0， 就抹去0。 默认是开启的
+如刻度 [10.00， 15.00， 20.00] 抹零以后显示为[10, 15, 20]
+#### MinYDistance
+Y轴刻度文字与刻度文字的最小间距, 小于这个间距隐藏后面的刻度文字
+#### BorderLine
+边框线显示控制 （1=上 2=下 4=左 8=右） 如果要下和右边框 BorderLine=2|8
+#### TopSpace,BottomSpace
+顶部留白和底部留白， K线图默认上下都留白的。
+#### IsShowIndexTitle
+是否显示指标标题信息, 默认是true
+#### 自定义Y轴刻度
+##### Custom
+数组类型可以存放多组自定刻度信息
+Type:类型 0=最新价格刻度（只有K线图支持,8347版本号以后的支持分时图) 1=固定价格刻度(分时,K线图都支持)
+Position: 文字显示位置 ‘left’,‘right’ (默认:right)
+FloatPrecision 显示小数位数，只支持K线，Type==0, 缺省跟品种的小数位数保持一致 （ver>=8742)
+IsShowLine: 是否显示刻度虚线 (默认:true)
+LineType 线段类型， 0=直线 2=虚线 -1=不画线 （默认2）
+Data: 自定义刻度信息， 数据类型，（当Type=1时才才需要填）
+{
+Value：刻度Y轴价格 ，
+Text:显示文本（可以缺省，缺省就使用Value的值输出), 10257版本以后支持多行文字输出
+Color:线段及文字背景色, TextColor:文字颜色
+}
+DateTime 显示时间格式“HH:MM"， 只有在Type=0， 并且是分钟K线的情况下有效
+##### 例子1. 显示K线图最新价格刻度， 显示在左边
+```js
+var option=
+ {
+      Type:'历史K线图',
+     ......
+     Frame:  //子框架设置 
+     [
+          {   
+              SplitCount:5,			//最多输出5个分隔线
+              
+              IsShowLeftText:false, 	//不显示左边刻度文字
+              IsShowRightText:true,    	//显示右边刻度文字                      
+              Custom:
+              [
+                  { 
+                      Type:0,
+                      Position:'left',
+                  }
+              ]
+          },
+ }
+
+```
+
+##### 例子2. 在K线上15.55， 17.55价格位置增加刻度
+```js
+var option=
+ {
+      Type:'历史K线图',
+     ......
+     Frame:  //子框架设置 (Height 窗口高度比例值)
+     [
+          {   
+              SplitCount:5,			//最多输出5个分隔线
+              //Height:4,
+              IsShowLeftText:false, 	//不显示左边刻度文字
+              IsShowRightText:true,    	//显示右边刻度文字                      
+              Custom:
+              [
+                 { 
+                    Type:1, 
+                    Position:'left',IsShowLine:true,
+                    Data:
+                    [
+                        {
+                            Value:15.55,
+                            Color:'rgb(255,185,255)', TextColor:'rgb(255,255,255)',    //Color:线段及文字背景色 TextColor:文字颜色
+                        }，
+                        {
+                            Value:17.55,
+                            Color:'rgb(255,185,0)', TextColor:'rgb(255,255,255)',    //Color:线段及文字背景色 TextColor:文字颜色
+                                        }
+                    ] 
+                },
+              ]
+          },
+ }
+```
+##### 例子3. 显示最新价格刻度，并且在15.55， 17.55价格位置增加刻度 显示 止损和止盈
+```js
+var option=
+ {
+      Type:'历史K线图',
+     ......
+     Frame:  //子框架设置 (Height 窗口高度比例值)
+     [
+          {   
+              SplitCount:5,			//最多输出5个分隔线
+              //Height:4,
+              IsShowLeftText:false, 	//不显示左边刻度文字
+              IsShowRightText:true,    	//显示右边刻度文字                      
+              Custom:
+              [
+                  { 
+                      Type:0,
+                      Position:'right',
+                  },
+                  { 
+                      Type:1, 
+                      Position:'left',IsShowLine:true,
+                      Data:
+                      [
+                          {
+                              Value:15.55,
+                              Text:'止损线',  //Text:显示文本
+                              Color:'rgb(255,185,255)', TextColor:'rgb(255,255,255)',    //Color:线段及文字背景色 TextColor:文字颜色
+                          },
+                          {
+                              Value:17.55,
+                              Text:'止盈线',  //Text:显示文本
+                              Color:'rgb(255,185,0)', TextColor:'rgb(255,255,255)',    //Color:线段及文字背景色 TextColor:文字颜色
+                          }
+                      ] 
+                  }
+              ]
+          },
+ }
+```
 
 
 # Overlay
