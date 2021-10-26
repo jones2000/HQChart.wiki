@@ -15,42 +15,44 @@ this.Chart=chart;
 ## Windows
 窗口指标设置, 数组, 每一组对应一个窗口指标
 ### Index
-指标ID/指标名称
-### Modify
+系统指标ID/指标名称
+### 指标按钮(h5支持)
+#### Modify (可选)
 是否显示修改指标参数按钮 (h5才有,建议在PC端页面使用）
-### Change
+#### Change(可选)
 是否显示切换指标按钮 (h5才有,建议在PC端页面使用)
-### Close
+#### Close (可选)
 是否显示关闭按钮 (h5才有,建议在PC端页面使用）
-### Overlay
+#### Overlay (可选)
 是否显示叠加指标按钮 (h5才有,建议在PC端页面使用）
 
-
- ## Lock
+###指标锁
+#### Lock
 指标上锁配置(可选)
-  ### IsLocked 
-  是否上锁
-  ### Callback
-  点击锁区域的触发回调函数
-  解锁例子：
-  `
-  function unlockIndex(data)
-  {
-     console.log('[unlockIndex]' , data);
-     var chart=data.HQChart;
-     chart.LockIndex({IndexName:data.Data.IndexName, IsLocked:false});
- }
- `
-  ### BG
-  锁区域的背景颜色
-  ### TextColor
-  锁区域文字颜色
-  ### Text
-  锁区域文字显示
-  ### Font
-  锁区域文字字体 支持iconfont
-  ### Count
-  锁右边几根K线
+#### Lock.IsLocked 
+是否上锁
+#### Lock.Callback
+点击锁区域的触发回调函数
+解锁例子：
+```js
+function unlockIndex(data)
+{
+    console.log('[unlockIndex]' , data);
+    var chart=data.HQChart;
+    chart.LockIndex({IndexName:data.Data.IndexName, IsLocked:false});
+}
+```
+#### Lock.BG
+锁区域的背景颜色
+#### Lock.TextColor
+锁区域文字颜色
+#### Lock.Text
+锁区域文字显示
+#### Lock.Font
+锁区域文字字体 支持iconfont
+#### Lock.Count
+锁右边几根K线
+
  ## API
  指标后台计算配置
   ### Name 
