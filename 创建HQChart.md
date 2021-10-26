@@ -8,6 +8,8 @@ import 'hqchart/src/jscommon/umychart.resource/font/iconfont.css' //内置的svg
 ```
 
 ## 小程序
+需要下载HQChart插件文件导入到小程序里面。
+[https://github.com/jones2000/HQChart/tree/master/wechathqchart](https://github.com/jones2000/HQChart/tree/master/wechathqchart)
 ```javascript
 import { JSCommon } from "./jscommon/umychart.wechat.3.0.js";
 import { JSCommonHQStyle } from "./jscommon/umychart.style.wechat.js"; //内置配色风格
