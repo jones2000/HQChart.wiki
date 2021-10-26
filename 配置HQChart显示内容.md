@@ -47,6 +47,71 @@ this.Chart=chart;
 指标标题缩写模式，只显示指标名字，隐藏指标参数.
 默认false, 指标名字是MA(5,10,15) 设置true后就只显示MA 后面的参数就不显示了
 
+### 动态指标
+修改系统指标参数或动态执行一个指标脚本
+#### Name 
+动态执行脚本名字
+#### Script 
+动态执行的脚本
+#### Args 
+脚本参数 （可选)
+#### IsMainIndex 
+是否是主图指标， 如果是第1个指标窗口就是true，其他都是false。
+#### KLineType 
+K线设置 -1=主图不显示K线(只在主图有效) 0=在副图显示K线 1=在副图显示K线(收盘价线) 2=在副图显示K线(美国线)
+#### 例子1. 自定义指标
+```js
+Windows: //窗口指标
+  [
+     {  Name: 'MA_NEW', Script:'MA5:MA(CLOSE,5);'}, //自定义一个MA的指标 计算5日均线
+     { Index: 'MACD'},
+     { Index: 'RSI' }     
+ ],
+
+```
+#### 例子2. 自定义指标+参数
+```js
+ Windows: //窗口指标
+  [
+     {  Name: 'MA_NEW', 
+        Script:'MA5:MA(CLOSE,N);'，
+        Args: [{ Name: 'N', Value: 10 }]
+     }, //自定义一个MA的指标 计算10日均线 （带参数）
+     { Index: 'MACD'},
+     { Index: 'RSI' }     
+ ],
+```
+#### 例子3. 自定义主图指标+隐藏主图K线
+```js
+Windows: //窗口指标
+[
+    //{Index:"EMPTY"},
+    {
+        Name:'MA测试', Description:'均线', IsMainIndex:true,KLineType:-1,
+        Args:[ { Name:'M1', Value:5}, { Name:'M2', Value:10 }, { Name:'M3', Value:20} ],
+        OutName:[ {Name:'MA1',DynamicName:"MA{M1}" },  {Name:'MA2',DynamicName:"MA{M2}" },{Name:'MA3',DynamicName:"MA{M3}" }],
+        Script: //脚本
+            'MA1:MA(CLOSE,M1);\n\
+            MA2:MA(CLOSE,M2);\n\
+            MA3:MA(CLOSE,M3);'
+    },
+    
+    {Index:"MACD", Modify:true,Change:true},
+    {Index:"RSI", Modify:false,Change:false}, 
+], 
+```
+#### 例子4. 修改系统指标带参数
+```js
+Windows: //窗口指标
+  [
+     {  Index: 'MA', 
+        Args: [{ Name: 'M1', Value: 5 }, { Name: 'M2', Value: 10 }, { Name: 'M3', Value: 20 }]
+     }, 
+     { Index: 'MACD'},
+     { Index: 'RSI' }     
+ ],
+```
+
 ### 指标锁
 #### Lock
 指标上锁配置(可选)
