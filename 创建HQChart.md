@@ -1,3 +1,45 @@
+# 引入HQChart插件
+
+## vue版本
+`
+import HQChart from 'hqchart'
+import 'hqchart/src/jscommon/umychart.resource/css/tools.css'  //一些内置的设置对话框配置
+import 'hqchart/src/jscommon/umychart.resource/font/iconfont.css' //内置的svg图标
+`
+
+## 小程序
+`
+import { JSCommon } from "./jscommon/umychart.wechat.3.0.js";
+import { JSCommonHQStyle } from "./jscommon/umychart.style.wechat.js"; //内置配色风格
+`
+
+## uniapp
+uniapp分h5版本和app版本，需要根据不同的版本引入不同的文件
+`
+// #ifdef H5	
+import HQChart from '@/uni_modules/jones-hqchart2/js_sdk/umychart.uniapp.h5.js'
+// #endif
+
+// #ifndef H5
+import {JSCommon} from '@/uni_modules/jones-hqchart2/js_sdk/umychart.wechat.3.0.js'
+import {JSCommonHQStyle} from '@/uni_modules/jones-hqchart2/js_sdk/umychart.style.wechat.js'
+import {JSConsole} from '@/uni_modules/jones-hqchart2/js_sdk/umychart.console.wechat.js'
+import {JSCommonComplier} from "@/uni_modules/jones-hqchart2/js_sdk/umychart.complier.wechat.js"
+import { } from "@/uni_modules/jones-hqchart2/js_sdk/umychart.explainer.wechat.js"
+`
+## js版本
+`
+<script src="content/js/jquery.min.js"></script>
+<script src="content/js/webfont.js"></script>
+<script src='./jscommon/umychart.console.js'></script>     <!-- 日志输出 -->
+<script src="./jscommon/umychart.network.js"></script>     <!-- 网络请求分装 -->
+<script src="./jscommon/umychart.js"></script>             <!-- K线图形 -->
+<script src="./jscommon/umychart.complier.js"></script>    <!-- 麦语言解析执行器 -->
+<script src="./jscommon/umychart.index.data.js"></script>  <!-- 基础指标库 -->
+<script src="./jscommon/umychart.style.js"></script>       <!-- 白色风格和黑色风格配置信息 -->
+`
+
+
 # Type
 图形类型 这里填'历史K线图'
 # Windows
