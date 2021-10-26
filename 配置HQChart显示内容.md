@@ -12,7 +12,7 @@ this.Chart=chart;
 显示的图形类型，字符串类型，可以配置以下内容
 历史K线图|历史K线图横屏|分钟走势图|分钟走势图横屏|K线训练|K线训练横屏|深度图
 
-## Windows
+## Windows[]
 窗口指标设置, 数组, 每一组对应一个窗口指标
 ### Index
 系统指标ID/指标名称
@@ -210,66 +210,117 @@ X轴的竖线类型 0=标题栏不画竖线（默认） 1=竖线不中断
 { Enable:true 是否开启右边按钮 }
 
 
-
-# KLine
+## K线配置
+### KLine
 k线配置
-## DragMode
+### KLine.DragMode
 拖拽模式 0 禁止拖拽 1 数据拖拽 2 区间选择(h5才有）
-## Right
+### KLine.Right
 复权 0 不复权 1 前复权 2 后复权
-## Period
-周期 0=日线 1=周线 2=月线 3=年线 4=1分钟 5=5分钟 6=15分钟 7=30分钟 8=60分钟 9=季线 10=分笔线
-20001-30000 自定义分钟 40001-50000 自定义天数
-## MaxReqeustDataCount
+### KLine.Period
+周期 0=日线 1=周线 2=月线 3=年线 4=1分钟 5=5分钟 6=15分钟 7=30分钟 8=60分钟 9=季线 10=分笔线 11=120分钟 12=240分钟
+20001-30000 自定义分钟 40001-50000 自定义天数 30001-32000 自定义秒
+### KLine.MaxReqeustDataCount
 日线请求的最大个数 (天)
-## MaxRequestMinuteDayCount
+### KLine.MaxRequestMinuteDayCount
 1分钟K线请求最大天数
-## PageSize
+### KLine.PageSize
 初始一屏显示多少个K线数据
-## Info
+### KLine.Info
 信息地雷 数组类型,可以放多个, 目前支持 ["互动易","大宗交易",'龙虎榜',"调研","业绩预告","公告"]  
-## InfoPosition
+### KLine.InfoPosition
 信息地雷显示位置 0=显示在K线上 1=显示底部  
-## IsShowTooltip
+## KLine.IsShowTooltip
 是否显示tooltip, 这个tooltio是数据在K线上显示tooltip是一个div， (h5才有,建议在PC端页面使用)
-## DrawType 
+### KLine.DrawType 
 K线类型 0=实心K线柱子  1=收盘价线 2=美国线 3=空心K线柱子
-## FirstShowDate
+### KLine.FirstShowDate
 首屏显示的起始日期   格式 yyyymmdd 20180401
-# KLineTitle
+### KLine.ZoomType
+1=以十字光标为中心缩放， 如果左或右边数据不过，适当调整中心的位置
+### KLine.DataWidth
+初始一屏显示的K线宽度。K线个数有K线宽度内部计算得到。 注意： PageSize / DataWidth 只能设置一模式
+### KLine.IsShowMaxMinPrice
+K线上是否显示最大最小值
+### KLine.RightSpaceCount
+最后数据和右边框空白间距,空白的宽度=RightSpaceCount*k线宽度
+### KLine.KLineDoubleClick
+是否启动双击K线弹出内置分时对话框. 默认是开启
+### KLine.RightFormula
+内置复权算法类型， 0=简单复权， 1=使用复权系数（复权因子）计算复权。缺省为0
+** 只有在IsApiPeriod=false的时候才会使用前端计算复权， 否在都是后台计算复权**
+
+## 周期设置
+### IsApiPeriod
+周期和复权数据是否全部使用api获取， 默认周期和复权是本地计算的 (false=周期数据是前端合并, true=周期和复权数据都使用后台api数据）
+
+周期说明
+1分钟K线和日K为原始数据， 其他周期数据都是可以通过原始数据合并得到。
+合并周期可以在前端完成也可以在后台完成。hqchart对这2种模式都是支持的。
+
+前端合并周期数据模式, 设置IsApiPeriod=false， 这样周期数据都是通过1分钟K线或日K数据由hqchart前端内置合并完成。切换周期除了1分钟K线和日K会触发数据请求， 其他周期切换不会触发数据请求。
+后台合并数据模式. 设置IsApiPeriod=true, 前端不做合并操作， 直接使用后台的数据，每次切换周期都会请求后台周期数据。
+
+## K线标题设置
+### KLineTitle
 标题设置
-## IsShowName
+### KLineTitle.IsShowName
 是否显示股票名称
-## IsShowSettingInfo
+### KLineTitle.IsShowSettingInfo
 是否显示周期/复权
-# Border
+
+## 边框四周间距设置
+### Border
 边框间距设置
-## Left
+### Border.Left
 左间距
-## Right
+### Border.Right
 右间距
-## Bottom
+### Border.Bottom
 底部间距
-## Top
+### Border.Top
 顶部间距
-# Language
-UI语言　英文 'EN' 中文:'CN'
-# Frame 
-指标窗口设置
-## SplitCount
+### Border.AutoLeft, Border.AutoRight
+根据刻度文字自适应左边或右边边框间距
+{Blank: 留白宽度, MinWidth:最小宽度 }
+这个设置必须是Left>10 或者Right>10才有效, 只支持刻度在边框外部显示的模式
+```js
+Border: //边框
+{
+     Left:30,         //左边间距
+     Right:30,       //右边间距
+     Bottom:25,      //底部间距
+     Top:25,         //顶部间距
+
+     AutoLeft:{ Blank:10, MinWidth:30 },
+     AutoRight:{ Blank:10, MinWidth:30 },
+ }
+```
+
+## Language
+UI语言　英文 'EN' 中文:'CN' 繁体:'TC'
+
+## 指标框设置
+### Frame[] 
+指标窗口设置,数组
+#### SplitCount
 窗口Y轴刻度个数
-## IsShowLeftText
+#### IsShowLeftText
 是否显示左边的刻度
-## IsShowRightText
+#### IsShowRightText
 是否显示右边刻度
-## Height 
+#### Height 
 窗口高度比值
+
+
 # Overlay
 叠加股票 数组, 支持叠加多个股票
 ## Symbol
 叠加股票代码
 ## DrawType 
 叠加股票K线图 类型 0=实心K线柱子  1=收盘价线 2=美国线 3=空心K线柱子
+
+
 # ExtendChart
 扩张图形 数组类型 目前支持 
 ## Name
