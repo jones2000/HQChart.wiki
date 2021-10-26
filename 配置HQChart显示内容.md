@@ -167,24 +167,50 @@ Windows: //窗口指标
 ```
 
 
-# Symbol
+## Symbol
 股票代码
-# IsAutoUpdate,       
+## IsAutoUpdate,       
 是自动更新数据
-# AutoUpdateFrequency
+## AutoUpdateFrequency
 自动更新数据频率, 默认30s, 单位ms
-# IsShowRightMenu
+## IsShowRightMenu
 是否显示右键菜单 (h5才有,建议在PC端页面使用)
-# CorssCursorInfo
+
+## 十字光标设置
+### CorssCursorInfo
 十字光标设置
- ## Left
+### CorssCursorInfo.Left (可选)
 左边的十字光标文字输出位置 0=隐藏 1=显示在框架外 2=显示在框架内
- ## Right
+### CorssCursorInfo.Right (可选)
 右边的十字光标文字输出位置 0=隐藏 1=显示在框架外 2=显示在框架内
- ## Bottom 
+### CorssCursorInfo.Bottom (可选)
 底部十字光标日期位子输出位置 0=隐藏 1=显示在框架外
- ## IsShowCorss 
+### CorssCursorInfo.IsShowCorss (可选)
 是否显示十字线
+### CorssCursorInfo.VPenType (可选)
+垂直线类型 0=虚线 1=实线 2=实线线段宽度和K线一样
+### CorssCursorInfo.HPenType (可选)
+水平线类型 0=虚线 1=实线 -1=隐藏
+### CorssCursorInfo.IsShowClose (可选)
+Y轴只能在K线收盘价移动
+### CorssCursorInfo.IsOnlyDrawMinute (可选)
+分时图十字光标只显示在价格线上
+### CorssCursorInfo.DateFormatType (可选)
+K线X轴日期显示格式 ，可选，缺省0。
+0=YYYY-MM-DD => 2020-12-01
+1=YYYY/MM/DD =>2020/12/01
+2=YYYY/MM/DD/W => 2020/12/01/二
+3=DD/MM/YYYY => 01/12/2020 
+### CorssCursorInfo.IsFixXLastTime (可选)
+分时图十字光标X轴最右边只能移动到最新的交易时间
+### CorssCursorInfo.VLineType (可选)
+X轴的竖线类型 0=标题栏不画竖线（默认） 1=竖线不中断 
+### RightButton
+十字光标右侧按钮配置 
+{ Enable:true 是否开启右边按钮 }
+
+
+
 # KLine
 k线配置
 ## DragMode
