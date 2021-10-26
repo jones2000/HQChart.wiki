@@ -41,6 +41,16 @@ import { } from "@/uni_modules/jones-hqchart2/js_sdk/umychart.explainer.wechat.j
 <script src="./jscommon/umychart.style.js"></script>       <!-- 白色风格和黑色风格配置信息 -->
 ```
 
+# 初始化HQChart
+创建一个k线图的div,初始化的时候把这个div绑定上去。
+vue部分示例
+```javascript
+
+<div class='hqchart' id='hqchart_minute' ref='kline'></div>
+.......
+
+var chart=HQChart.Chart.JSChart.Init(this.$refs.kline);
+```
 
 # Type
 图形类型 这里填'历史K线图'
