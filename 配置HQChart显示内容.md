@@ -26,7 +26,7 @@ this.Chart=chart;
 #### Overlay (可选)
 是否显示叠加指标按钮 (h5才有,建议在PC端页面使用）
 
-###指标锁
+### 指标锁
 #### Lock
 指标上锁配置(可选)
 #### Lock.IsLocked 
@@ -53,16 +53,34 @@ function unlockIndex(data)
 #### Lock.Count
 锁右边几根K线
 
- ## API
- 指标后台计算配置
-  ### Name 
-  指标ID/名字
-  ### Script
-  指标脚本(可选) , 如果是null,就根据指标名字查找系统指标
-  ### Args
-  指标参数（可选），如果是null, 就用默认参数
-  ### Url
-  后台指标计算api地址
+### 后台API指标
+#### API
+指标后台计算配置
+#### API.Name 
+指标ID/名字
+#### API.Script
+指标脚本(可选) , 如果是null,就根据指标名字查找系统指标
+#### API.Args
+指标参数（可选），如果是null, 就用默认参数
+#### API.Url
+后台指标计算api地址
+#### 例子
+```js
+Windows: //窗口指标
+  [
+     {  Index: 'MA', 
+        API: 
+        { Name: 'MA', 
+        Script: null, 
+        Args: [{ Name: 'M1', Value: 5 }, { Name: 'M2', Value: 10 }, { Name: 'M3', Value: 20 }], 
+        Url: 'http://127.0.0.1:18080/api/jsindex' }
+     }, 
+     { Index: 'MACD'},
+     { Index: 'RSI' }     
+ ],
+```
+
+
 # Symbol
 股票代码
 # IsAutoUpdate,       
