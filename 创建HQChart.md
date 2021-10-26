@@ -42,14 +42,58 @@ import { } from "@/uni_modules/jones-hqchart2/js_sdk/umychart.explainer.wechat.j
 ```
 
 # 初始化HQChart
-创建一个k线图的div,初始化的时候把这个div绑定上去。
-vue部分示例
+创建一个k线图的div,初始化的时候把这个div绑定上去。小程序或uniapp是使用canvas元素
+## vue
 ```javascript
 
 <div class='hqchart' id='hqchart_minute' ref='kline'></div>
 .......
 
 var chart=HQChart.Chart.JSChart.Init(this.$refs.kline);
+```
+
+## 小程序(canvas 2D)
+```javascript
+<canvas 
+    type="2d"
+    id="hqchart_kline"  
+    style="width:{{Width}}px; height:{{Height}}px;"
+    bindtouchstart='KLineTouchStart' 
+    bindtouchmove='KLineTouchMove' 
+    bindtouchend='KLineTouchEnd' ></canvas>
+
+........
+CreateMinuteChart()
+{
+   console.log('[App::CreateMinuteChart]');
+
+   var self = this
+   wx.createSelectorQuery()
+      .select('#hqchart_minute')
+      .fields({
+      node: true,
+      size: true,
+      })
+      .exec(function(res)
+      {
+         self.data.CanvasNode= res[0];
+         var element = new JSCommon.JSCanvasElement();
+         element.ID = 'hqchart_minute';
+         element.CanvasNode =self.data.CanvasNode;
+         element.Height = self.data.Height ;   //高度宽度需要手动绑定!! 微信没有元素类
+         element.Width = self.data.Width ;
+        
+         self.MinuteChart = JSCommon.JSChart.Init(element); //把画布绑定到行情模块中
+         ......      
+         });
+},
+```
+## js
+```javascript
+<div id="kline" style="width: 900px;height:400px;position: relative;"></div>
+......
+
+var chart=JSChart.Init(document.getElementById('kline'));
 ```
 
 # Type
