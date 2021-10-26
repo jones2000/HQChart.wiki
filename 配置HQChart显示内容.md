@@ -440,25 +440,78 @@ var option=
  }
 ```
 
-
-# Overlay
-叠加股票 数组, 支持叠加多个股票
-## Symbol
+## 叠加品种
+### Overlay[]
+叠加股票 数组, 支持叠加多个股票. h5支持叠加多个品种， 小程序/app只支持叠加1个品种
+#### Symbol
 叠加股票代码
-## DrawType 
-叠加股票K线图 类型 0=实心K线柱子  1=收盘价线 2=美国线 3=空心K线柱子
+#### DrawType （可选）
+叠加股票K线图 类型 0=实心K线柱子  1=收盘价线 2=美国线 3=空心K线柱子。 默认跟主图K线类型一致。
+#### Color （可选）
+线段颜色,不填随机选一个颜色
+#### 例子
+```js
+var option=
+{
+	Type:'历史K线图',
+	......
+	
+	Overlay:
+    [
+        {Symbol:'000001.sh', DrawType:0},   
+        {Symbol:'002415.sz', DrawType:1}
+    ]
+    .........
+}
+```
 
-
-# ExtendChart
+## 扩展图形设置
+### ExtendChart[]
 扩张图形 数组类型 目前支持 
-## Name
+#### Name
 扩展图形名称 
-'KLineTooltip' 内部tooltip, 通过画布画上去的
+'KLineTooltip'  K线图tooltip
+'MinuteTooltip' 分时图tooltip
 '画图工具' 画图工具
 '筹码分布' { Name:'筹码分布', ShowType:1, IsShowX:true , ShowXCount:3, Width:250 }
-# OverlayIndex
+
+## 叠加指标
+### OverlayIndex[]
 叠加指标 数组 可以叠加多个指标
-## Index
+#### Index
 指标名称/ID
-## Windows
+#### Windows
 叠加到对应的窗口索引 0开始
+#### IsShareY
+是否和主图指标公用Y轴 (默认是false, 独立Y轴坐标)
+#### OverlayIndexFrameWidth
+每个子坐标的间距
+#### ShowRightText
+是否显示右侧子坐标， 可以缺省, 默认true
+#### Args
+指标参数 Name:变量名 Value:数值
+如：Args:[ { Name:‘M1’, Value:20}, { Name:‘M2’, Value:30} ]
+#### API
+远程API指标
+{ Name:指标名称,Script:指标脚本(可选）,Args：指标参数 }
+#### 例子
+第1个指标窗口 配置1个后台（多线段指标）指标，一个MACD指标, 一个动态指标）
+```js
+OverlayIndex:
+[
+     {
+         Index:'多线段指标', Windows:0 ,
+         API: 
+         {
+             Name:'多线段指标',
+             Script:null,
+             Args:null, 
+             Url:'http://127.0.0.1:18080/api/jsindex' 
+         }, 
+         ShowRightText:true
+     },
+     {Index:'MACD', Windows:0 },
+     {Windows:0, IndexName:"指标ID", Name:"自定义指标", Script:"T:MA(O,20);", Identify:"guid_66990"}
+     //{Index:'MA', Windows:1 }
+ ],  //叠加指标
+```
