@@ -1,8 +1,153 @@
 # SetOption
-HQChart初始化实例完成以后， 我们就可以通过SetOption配置显示内容， 如果分时图/K线图等等
+HQChart初始化实例完成以后， 我们就可以通过SetOption配置显示内容， 如果分时图/K线图等等。
 ```js
 var chart=HQChart.Chart.JSChart.Init(this.$refs.kline);
 var option=DefaultData.GetMinuteOption(); //配置一个分时图
 chart.SetOption(option);
 this.Chart=chart;
 ```
+
+# 配置字段说明
+## Type
+显示的图形类型，字符串类型，可以配置以下内容
+历史K线图|历史K线图横屏|分钟走势图|分钟走势图横屏|K线训练|K线训练横屏|深度图
+
+## Windows
+窗口指标设置, 数组, 每一组对应一个窗口指标
+### Index
+指标ID/指标名称
+### Modify
+是否显示修改指标参数按钮 (h5才有,建议在PC端页面使用）
+### Change
+是否显示切换指标按钮 (h5才有,建议在PC端页面使用)
+### Close
+是否显示关闭按钮 (h5才有,建议在PC端页面使用）
+### Overlay
+是否显示叠加指标按钮 (h5才有,建议在PC端页面使用）
+
+
+ ## Lock
+指标上锁配置(可选)
+  ### IsLocked 
+  是否上锁
+  ### Callback
+  点击锁区域的触发回调函数
+  解锁例子：
+  `
+  function unlockIndex(data)
+  {
+     console.log('[unlockIndex]' , data);
+     var chart=data.HQChart;
+     chart.LockIndex({IndexName:data.Data.IndexName, IsLocked:false});
+ }
+ `
+  ### BG
+  锁区域的背景颜色
+  ### TextColor
+  锁区域文字颜色
+  ### Text
+  锁区域文字显示
+  ### Font
+  锁区域文字字体 支持iconfont
+  ### Count
+  锁右边几根K线
+ ## API
+ 指标后台计算配置
+  ### Name 
+  指标ID/名字
+  ### Script
+  指标脚本(可选) , 如果是null,就根据指标名字查找系统指标
+  ### Args
+  指标参数（可选），如果是null, 就用默认参数
+  ### Url
+  后台指标计算api地址
+# Symbol
+股票代码
+# IsAutoUpdate,       
+是自动更新数据
+# AutoUpdateFrequency
+自动更新数据频率, 默认30s, 单位ms
+# IsShowRightMenu
+是否显示右键菜单 (h5才有,建议在PC端页面使用)
+# CorssCursorInfo
+十字光标设置
+ ## Left
+左边的十字光标文字输出位置 0=隐藏 1=显示在框架外 2=显示在框架内
+ ## Right
+右边的十字光标文字输出位置 0=隐藏 1=显示在框架外 2=显示在框架内
+ ## Bottom 
+底部十字光标日期位子输出位置 0=隐藏 1=显示在框架外
+ ## IsShowCorss 
+是否显示十字线
+# KLine
+k线配置
+## DragMode
+拖拽模式 0 禁止拖拽 1 数据拖拽 2 区间选择(h5才有）
+## Right
+复权 0 不复权 1 前复权 2 后复权
+## Period
+周期 0=日线 1=周线 2=月线 3=年线 4=1分钟 5=5分钟 6=15分钟 7=30分钟 8=60分钟 9=季线 10=分笔线
+20001-30000 自定义分钟 40001-50000 自定义天数
+## MaxReqeustDataCount
+日线请求的最大个数 (天)
+## MaxRequestMinuteDayCount
+1分钟K线请求最大天数
+## PageSize
+初始一屏显示多少个K线数据
+## Info
+信息地雷 数组类型,可以放多个, 目前支持 ["互动易","大宗交易",'龙虎榜',"调研","业绩预告","公告"]  
+## InfoPosition
+信息地雷显示位置 0=显示在K线上 1=显示底部  
+## IsShowTooltip
+是否显示tooltip, 这个tooltio是数据在K线上显示tooltip是一个div， (h5才有,建议在PC端页面使用)
+## DrawType 
+K线类型 0=实心K线柱子  1=收盘价线 2=美国线 3=空心K线柱子
+## FirstShowDate
+首屏显示的起始日期   格式 yyyymmdd 20180401
+# KLineTitle
+标题设置
+## IsShowName
+是否显示股票名称
+## IsShowSettingInfo
+是否显示周期/复权
+# Border
+边框间距设置
+## Left
+左间距
+## Right
+右间距
+## Bottom
+底部间距
+## Top
+顶部间距
+# Language
+UI语言　英文 'EN' 中文:'CN'
+# Frame 
+指标窗口设置
+## SplitCount
+窗口Y轴刻度个数
+## IsShowLeftText
+是否显示左边的刻度
+## IsShowRightText
+是否显示右边刻度
+## Height 
+窗口高度比值
+# Overlay
+叠加股票 数组, 支持叠加多个股票
+## Symbol
+叠加股票代码
+## DrawType 
+叠加股票K线图 类型 0=实心K线柱子  1=收盘价线 2=美国线 3=空心K线柱子
+# ExtendChart
+扩张图形 数组类型 目前支持 
+## Name
+扩展图形名称 
+'KLineTooltip' 内部tooltip, 通过画布画上去的
+'画图工具' 画图工具
+'筹码分布' { Name:'筹码分布', ShowType:1, IsShowX:true , ShowXCount:3, Width:250 }
+# OverlayIndex
+叠加指标 数组 可以叠加多个指标
+## Index
+指标名称/ID
+## Windows
+叠加到对应的窗口索引 0开始
