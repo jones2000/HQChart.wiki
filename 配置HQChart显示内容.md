@@ -269,6 +269,30 @@ K线上是否显示最大最小值
 ### KLineTitle.IsShowSettingInfo
 是否显示周期/复权
 
+## DayCount
+分时显示天数 1=当天分时图 2=2日分时图 3=3日分时图， 最多10天， 多日分时图就设置这个变量
+
+## 分时图标题设置
+### MinuteTitle
+标题设置
+### MinuteTitle.IsShowName
+是否显示品种名称 默认是显示
+### MinuteTitle.IsShowTime
+标题是否显示时间
+
+## 分时图线段设置
+### MinuteLine
+### MinuteLine.IsDrawAreaPrice 
+价格图是否使用面积图， 下图是没有使用面积图显示价格
+### MinuteLine.IsShowAveragePrice 
+是否显示均线
+### MinuteLine.SplitType 
+y轴最大最小计算方式
+0=默认 以前收盘为中轴上下最大最小值分割
+1=根据涨跌停值分割 通过MARKET_SUFFIX_NAME.GetLimitPriceRange()计算涨跌停价格
+2=根据实际数据最大最大值分割
+
+
 ## 边框四周间距设置
 ### Border
 边框间距设置
@@ -515,3 +539,12 @@ OverlayIndex:
      //{Index:'MA', Windows:1 }
  ],  //叠加指标
 ```
+## 手机端页面设置
+### CorssCursorTouchEnd
+手离开屏幕十字光标自动隐藏 true/false
+### IsClickShowCorssCursor
+手势点击出现十字光标 true/false
+### EnableScrollUpDown
+手势上下允许滚动页面 true/false
+
+
